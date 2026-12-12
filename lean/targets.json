@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-023432-88A3-CompleteGraphSeparationNumberConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every choice of integers $n,a,b,p$ with $n\\ge 4$, $2\\le p\\le n-2$, and $pb\\le a<(p+1)b$, does there exist $\\varepsilon\\in\\{-1,0\\}$ such that\n\n$$\\operatorname{sep}(K_n,a,b)=\\left\\lceil\\frac{2pa-p(p+1)b}{n-1}\\right\\rceil+\\varepsilon.$$",
+          "title": "Godin–Grisot–Togni’s separation number conjecture for complete graphs",
+          "value": "The conjecture confines the separation number to two consecutive integers in the intermediate range for complete graphs. It controls the largest permitted pairwise list overlap that still guarantees a coloring from every eligible assignment."
+        },
+        "zh": {
+          "statement": "对任意满足 $n\\ge 4$、$2\\le p\\le n-2$ 和 $pb\\le a<(p+1)b$ 的整数 $n,a,b,p$，是否存在 $\\varepsilon\\in\\{-1,0\\}$ 使下式成立？\n\n$$\\operatorname{sep}(K_n,a,b)=\\left\\lceil\\frac{2pa-p(p+1)b}{n-1}\\right\\rceil+\\varepsilon.$$",
+          "title": "Godin、Grisot 和 Togni 的完全图分离数猜想",
+          "value": "该猜想把完全图中间参数范围内的分离数限制在两个相邻的整数之间，从而限定所有符合条件的列表赋值均可着色时所允许的最大两两重叠。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jean-Christophe Godin",
+          "Rémi Grisot",
+          "Olivier Togni"
+        ],
+        "locator": "Section Four, Conjecture Twenty-four, from the end of printed page fourteen to the first line of printed page fifteen.",
+        "path": "README.md",
+        "prior_credit": "Godin, Grisot and Togni posed the conjecture and proved bounds under additional divisibility hypotheses and exact formulas in neighboring ranges.",
+        "revision": "55606f52b25f27d1d4deca3719e1c8eb707bd7ef",
+        "sha256": "b4d0da31adf19b6b71c6d2d75221cb5f71fce63aefd5579f5f23f8531efcd563"
+      },
+      "state": "preparing",
+      "target_digest": "b3c92364971299200de0f7743e2dd1751dcbec2ec98dc3a3bc3849559cffb63a"
+    }
+  }
 }
