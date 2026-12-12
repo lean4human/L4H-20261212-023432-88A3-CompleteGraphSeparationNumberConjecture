@@ -24,6 +24,30 @@
           "value": "该猜想把完全图中间参数范围内的分离数限制在两个相邻的整数之间，从而限定所有符合条件的列表赋值均可着色时所允许的最大两两重叠。"
         }
       },
+      "review": {
+        "boundary_cases": "The first graph order is four and both index bounds are inclusive. Equality is permitted at the lower endpoint of the list-size interval. The upper endpoint is strict. Integer quotients are rounded up to themselves before applying the separately quantified error.",
+        "correspondence": {
+          "conclusion": "The separation number equals the ceiling of the specified quotient plus an error that is either minus one or zero. The chosen value gives a coloring guarantee for every eligible assignment and is an upper bound on every integer threshold with that guarantee.",
+          "correspondence": "The natural number binders cover the entire admissible integer domain because the strict interval forces a positive color demand and the lower bounds force the other parameters to be nonnegative. Integer division by the positive denominator gives the mathematical ceiling by negating the numerator and the quotient. The two conjuncts for the candidate express its being the maximum.",
+          "definitions": "Vertices of the complete graph are indexed by the finite type of size n. Every list is a finite set of integers of size a. Its intersection with the list at any distinct vertex has size at most the integer threshold. A coloring chooses b colors per vertex from its list and has disjoint chosen sets at distinct vertices.",
+          "hypotheses": "Every integer choice of the four parameters is considered. The graph has at least four vertices. The index is at least two and at most the order minus two. The list size is at least the product of the index and the color demand, and is strictly less than the product of the successor of the index and the color demand.",
+          "reviewer": "site-review-sjCqFrAtGMuH3w_kI2tKWSd_cTfYEKtjLrjfUqzjXsc",
+          "scope": "The target is the full intermediate range in Conjecture Twenty-four, attributed to Godin, Grisot and Togni. The same authors give the four-vertex refinement as Conjecture Twenty-five. The earlier ColorSym question on printed page eight concerns algorithmic success given an already colorable assignment.",
+          "source_statement": "In Section Four, Conjecture Twenty-four runs from the end of printed page fourteen to the first line of page fifteen. The paper defines separation choosability and the separation number in Section One on printed pages one and two."
+        },
+        "dependencies": "The Lean file imports Mathlib for finite sets, their sizes, intersections and disjointness, and arithmetic. The coloring and threshold guarantee are expressed directly in the statement. The definition of separation number comes from Section One of the original paper.",
+        "domains": "The four size parameters are natural numbers after the printed hypotheses are imposed. List elements, the separation threshold, the numerator, the denominator, and the error term use integers. A complete graph has one pairwise condition for each pair of distinct vertices.",
+        "evidence": {
+          "audit_sha256": "9754601e38378aa5e585fbcb448aad32f4a55ea5a25831c5a186dfb2cf966055",
+          "owner_pull_request": 1,
+          "proposal_sha256": "660757579a1b611dfe2c316c360ef52b4693e659a88ff8094bd39c57196fe06c"
+        },
+        "nonvacuity": "The tuple with graph order four, list size three, color demand one and index two satisfies the bounds. Every admissible list size allows a separated list assignment formed from disjoint blocks of integers. The zero threshold is feasible because each block contains at least as many colors as required. Since total demand exceeds a single list size, equal lists rule out thresholds at or above that size.",
+        "preparer": "site-publication-55606f52b25f27d1d4deca3719e1c8eb707bd7ef",
+        "reviewer": "site-review-sjCqFrAtGMuH3w_kI2tKWSd_cTfYEKtjLrjfUqzjXsc",
+        "source_sha256": "b4d0da31adf19b6b71c6d2d75221cb5f71fce63aefd5579f5f23f8531efcd563",
+        "target_digest": "b3c92364971299200de0f7743e2dd1751dcbec2ec98dc3a3bc3849559cffb63a"
+      },
       "source": {
         "authors": [
           "Jean-Christophe Godin",
@@ -36,7 +60,7 @@
         "revision": "55606f52b25f27d1d4deca3719e1c8eb707bd7ef",
         "sha256": "b4d0da31adf19b6b71c6d2d75221cb5f71fce63aefd5579f5f23f8531efcd563"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b3c92364971299200de0f7743e2dd1751dcbec2ec98dc3a3bc3849559cffb63a"
     }
   }
