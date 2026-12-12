@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For graph order four only index two is allowed. The lower size endpoint is included and the next index endpoint is excluded.",
+      "clause": "parameter-range",
+      "conclusion": "The conclusion is required for each admissible tuple. The implications enforce precisely the parameter restrictions in the source.",
+      "definitions": "The variables are the graph order, size of one list, colors demanded at each vertex, and interval index.",
+      "dependencies": "Mathlib supplies ordered arithmetic on natural numbers. The order bound ensures subtracting two in the index bound agrees with integer subtraction.",
+      "hypotheses": "The graph order is at least four, the index lies from two through the order minus two, and the source gives the same closed lower and open upper size bounds.",
+      "nonvacuity": "At graph order four, size three, demand one, and index two, all displayed inequalities hold. The interval conditions force the demand to be positive.",
+      "quantifiers": "The first four binders are universal and the candidate error is quantified after their five hypotheses.",
+      "scope_and_credit": "The quantified range is the opening of Godin, Grisot and Togni’s Conjecture Twenty-four on printed page fourteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Indexing by a finite type counts exactly n vertices. Integer color labels allow negative, zero and positive colors.",
+      "clause": "lists",
+      "conclusion": "Every such list assignment that meets the separation condition receives the coloring guarantee asserted later in the same definition.",
+      "definitions": "The finite type of size n represents the vertex set, and finite sets of integers represent the lists of colors.",
+      "dependencies": "Mathlib provides the finite vertex type, integer type, finite sets, and natural number cardinality.",
+      "hypotheses": "The cardinality condition demands exactly the prescribed list size at every vertex. The outer constraints give a positive list size.",
+      "nonvacuity": "The infinite integer color universe lets one pick as many distinct colors as needed and form disjoint lists of the prescribed finite size.",
+      "quantifiers": "Each threshold guarantee universally quantifies an entire list assignment and then checks list size at every vertex.",
+      "scope_and_credit": "The definition of an a-list assignment appears in the authors’ abstract and Section One on printed page one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality at the threshold is admitted. A threshold of zero requires disjoint lists. For a negative threshold no assignment satisfies the overlap bound.",
+      "clause": "separation",
+      "conclusion": "Any eligible list assignment satisfies both the exact list-size condition and the separation bound before the consequent is applied.",
+      "definitions": "An edge of the complete graph joins two distinct vertices. The overlap is the cardinality of the intersection of their two lists.",
+      "dependencies": "Mathlib supplies finite set intersection and the cast of its cardinality for comparison with an integer threshold.",
+      "hypotheses": "The comparison is a weak upper bound. The cardinality is cast to integers so thresholds have the type given in the source.",
+      "nonvacuity": "For all admissible parameters there are assignments with pairwise disjoint lists, so the separation hypothesis at threshold zero is satisfiable.",
+      "quantifiers": "For each integer threshold and list assignment, the overlap requirement is checked for every pair of distinct vertices.",
+      "scope_and_credit": "The pairwise intersection condition uses the authors’ definition on printed page one, which is the convention used in their conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A list element may be chosen at its own vertex. The same integer cannot be chosen at two different vertices of the complete graph.",
+      "clause": "coloring",
+      "conclusion": "The subset, cardinality and disjointness conjuncts together give the paper’s definition of an L, b coloring.",
+      "definitions": "The family has an integer-color finite set at each vertex. Disjointness of two such sets means that their intersection is empty.",
+      "dependencies": "Mathlib gives the interpretations of finite set inclusion, cardinality and disjointness used in the consequent.",
+      "hypotheses": "The family chooses subsets of the given lists and uses exactly the prescribed number of colors at each vertex.",
+      "nonvacuity": "At threshold zero the lists are already pairwise disjoint and each list is large enough to supply the required number of colors.",
+      "quantifiers": "Once an eligible assignment is fixed, there must exist one family of chosen sets satisfying all vertex and all distinct-pair constraints at once.",
+      "scope_and_credit": "Section One defines the required coloring across printed pages one and two. Conjecture Twenty-four uses this definition throughout.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is allowed in the upper bound. Threshold zero is feasible. Identical lists obstruct every threshold at least the prescribed list size because total demand exceeds that size.",
+      "clause": "maximum-threshold",
+      "conclusion": "The candidate belongs to the feasible set and bounds it from above, so the two obligations characterize its being the maximum.",
+      "definitions": "The separation number is the maximum feasible separation threshold. Feasibility is the universal coloring guarantee for lists with the prescribed size and overlap.",
+      "dependencies": "The local choosability predicate encodes feasibility and Mathlib supplies the integer order. The maximum is expressed by membership and an upper bound.",
+      "hypotheses": "The universal bound is conditional on choosability of the comparison threshold. Choosability of the selected threshold is an explicit conjunct.",
+      "nonvacuity": "The prescribed list size is at least the demand and is strictly less than the total demand. Thus there is a feasible threshold and the feasible thresholds are bounded above.",
+      "quantifiers": "After choosing the proposed threshold, the upper-bound condition universally quantifies all integer thresholds with the same coloring guarantee.",
+      "scope_and_credit": "The maximum definition is on printed page two. The asserted value of that maximum comes from Godin, Grisot and Togni’s conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the denominator divides the numerator the ceiling is the exact quotient. Otherwise the division identity produces the next integer above the quotient.",
+      "clause": "ceiling-expression",
+      "conclusion": "Negating the quotient computed with the negated numerator gives the ceiling used in the printed formula. The error is added after this rounding.",
+      "definitions": "The integer numerator is twice the index times the list size minus the product of the index, its successor and the demand. The denominator is the order minus one.",
+      "dependencies": "Mathlib integer arithmetic supplies the casts and division. The negation and subtraction take place in the integer type.",
+      "hypotheses": "The graph order is at least four, so the denominator is positive and Euclidean integer division returns the floor of the quotient of the signed numerator.",
+      "nonvacuity": "At graph order four, size three, demand one and index two, the ceiling is the exact quotient two. Size two instead gives the quotient two thirds, with ceiling one.",
+      "quantifiers": "The formula is evaluated for each admissible parameter tuple before choosing the integer error.",
+      "scope_and_credit": "The numerator, denominator and ceiling agree with the displayed expression in Conjecture Twenty-four at the end of printed page fourteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two consecutive options are the ceiling itself and the preceding integer. The source permits either at an admissible parameter tuple.",
+      "clause": "error-and-equality",
+      "conclusion": "The equality in the source says that one of the two consecutive candidates is the maximum. The Lean conjuncts characterize that same equality.",
+      "definitions": "The two values in the disjunction are exactly the elements of the source error set, which are minus one and zero.",
+      "dependencies": "This clause uses the prior definitions of the ceiling and choosability. The threshold proof obligations are stated directly as propositions.",
+      "hypotheses": "The error is chosen after the graph order, list size, demand and index have been fixed within the source interval.",
+      "nonvacuity": "Each option is a well-defined integer because the denominator is positive. The graph-order-four interval already supplies admissible inputs to this choice.",
+      "quantifiers": "There is an integer error for each admissible tuple. The same error is used in the feasibility and upper-bound obligations.",
+      "scope_and_credit": "The end of page fourteen supplies the equality with the error and the first line of page fifteen specifies its two allowed values.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "660757579a1b611dfe2c316c360ef52b4693e659a88ff8094bd39c57196fe06c",
+  "repository": "lean4human/L4H-20261212-023432-88A3-CompleteGraphSeparationNumberConjecture",
+  "reviewer_operation": "site-review-sjCqFrAtGMuH3w_kI2tKWSd_cTfYEKtjLrjfUqzjXsc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript reproduces all parameter bounds, the formula and the allowed error of Conjecture Twenty-four. Its definitions reproduce the integer-color lists, the exact list and selection sizes, the ordinary pairwise overlap bound, the disjointness requirement and the maximum of feasible thresholds from Section One. The seven clauses anchor these contents to contiguous text in the manuscript and to the matching Lean statements. The implications preserve every admissible tuple, and the final conjunction requires the selected candidate to be feasible and to dominate all feasible thresholds. The adjoining motivation and the separate four-vertex refinement are independently identifiable passages in the original paper.",
+  "source_digest": "b4d0da31adf19b6b71c6d2d75221cb5f71fce63aefd5579f5f23f8531efcd563",
+  "target_id": "proposition"
+}
